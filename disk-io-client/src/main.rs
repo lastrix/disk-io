@@ -145,8 +145,7 @@ async fn upload_large_file(cli: Cli, file_size: u64) -> Result<(), AppError> {
     };
 
     tracing::info!("Sending large file create request...");
-    let file_id =
-        send_create_large_file(&client, &host_selector, request, &cli.display_name).await?;
+    let file_id = send_create_large_file(&client, &host_selector, request).await?;
     tracing::info!("Created large file with id: {}", file_id);
 
     let parallelism = cli.parallelism.unwrap_or(1usize);
@@ -257,13 +256,11 @@ async fn send_create_large_file(
     client: &reqwest::Client,
     host_selector: &Arc<HostSelector>,
     request: UploadLargeFileRequest,
-    display_name: &str,
 ) -> Result<i64, AppError> {
     let response = client
         .post(format!(
-            "{}/api/upload/large-file/new/{}",
-            host_selector.random(),
-            display_name
+            "{}/api/upload/large-file/new",
+            host_selector.random()
         ))
         .header("Content-Type", "application/json")
         .body(serde_json::to_string(&request).expect("Json failure"))

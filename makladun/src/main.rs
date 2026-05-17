@@ -68,10 +68,7 @@ async fn main() -> io::Result<()> {
             )
             .service(
                 web::scope("/api/upload/large-file")
-                    .route(
-                        "new/{display_file_name:.*}",
-                        web::post().to(create_large_file),
-                    )
+                    .route("new", web::post().to(create_large_file))
                     .route(
                         "{file_id}/chunk/{offset}",
                         web::put().to(upload_large_file_chunk),
