@@ -1,0 +1,40 @@
+[package]
+name = "disk-io-client"
+description = "Http client for makladun and readisker"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+reqwest.workspace = true
+
+sha2.workspace = true
+rand.workspace = true
+hex.workspace = true
+
+sqlx.workspace = true
+
+tokio.workspace = true
+tokio-util.workspace = true
+tokio-stream.workspace = true
+
+thiserror.workspace = true
+
+clap.workspace = true
+
+time.workspace = true
+
+bytes.workspace = true
+
+pin-project.workspace = true
+
+futures.workspace = true
+
+[lints]
+workspace = true

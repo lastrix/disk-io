@@ -1,0 +1,17 @@
+http:
+  port: 8080
+storages:
+  - key: "1"
+    path: "/tmp/makladun/1"
+  # - key: "2"
+  #   path: "/tmp/makladun/2"
+chunkSize: 4096
+db:
+  host: "localhost"
+  port: 5432
+  database: "postgres"
+  schema: "public"
+  user: "user"
+  password: "xxXX12341234"
+  additionalOptions:
+    search_path: "public"
